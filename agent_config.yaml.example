@@ -1,0 +1,183 @@
+# AI Agent CLI Wrapper Configuration
+# Copy this file to agent_config.yaml and fill in your API keys
+
+# Main LLM Configuration (used by default)
+llm:
+  provider: openai  # Options: openai, anthropic, google, mistral, cohere, grok
+  api_key: ""  # Leave empty to use environment variable
+  model: gpt-3.5-turbo  # Model name for the selected provider
+  temperature: 0.7  # Creativity level (0.0 to 2.0)
+  max_tokens: 1000  # Maximum tokens in response
+
+# System prompt (optional)
+system_prompt: "You are a helpful AI assistant."
+
+# Provider-specific configurations
+# You can configure multiple providers and switch between them
+providers:
+  # OpenAI Configuration
+  openai:
+    api_key: ""  # Or set OPENAI_API_KEY environment variable
+    model: gpt-3.5-turbo  # See model options below
+    temperature: 0.7
+    max_tokens: 1000
+    # Available OpenAI Models (2025):
+    # GPT-5 Series (Latest - August 2025):
+    #   - gpt-5: Latest flagship model with enhanced reasoning and multimodal capabilities
+    # GPT-4.1 Series (April 2025):
+    #   - gpt-4.1: Enhanced reasoning and multimodal capabilities
+    #   - gpt-4.1-mini: Optimized for efficiency
+    #   - gpt-4.1-nano: Lightweight version for resource-constrained applications
+    # GPT-4o Series (Current):
+    #   - gpt-4o: Multimodal model (text, image, audio, video)
+    #   - gpt-4o-mini: Smaller, faster GPT-4o variant
+    #   - gpt-4o-2024-08-06: Specific GPT-4o version
+    # o4 Series (April 2025):
+    #   - o4-mini: Processes text and images, enhanced decision-making
+    # GPT-OSS Series (August 2025 - Open Weight):
+    #   - gpt-oss-120b: High-performance, requires substantial hardware
+    #   - gpt-oss-20b: Runs locally on consumer hardware (16GB RAM+)
+    # GPT-3.5 Series (Still Available):
+    #   - gpt-3.5-turbo: Fast and cost-effective
+    # Legacy GPT-4:
+    #   - gpt-4: Original GPT-4 model
+    #   - gpt-4-turbo: Enhanced GPT-4 with longer context
+  
+  # Anthropic Claude Configuration
+  anthropic:
+    api_key: ""  # Or set ANTHROPIC_API_KEY environment variable
+    model: claude-3-sonnet-20240229  # See model options below
+    temperature: 0.7
+    max_tokens: 1000
+    # Available Claude Models (2025):
+    # Claude 3.7 Series (Latest - 2025):
+    #   - claude-3-7-sonnet-20250219: Latest with hybrid reasoning (fast/thoughtful modes)
+    # Claude 3.5 Series:
+    #   - claude-3-5-sonnet-20241022: Enhanced Sonnet with better coding
+    #   - claude-3-5-haiku-20241022: Fast Claude 3.5 variant
+    # Claude 3 Series:
+    #   - claude-3-opus-20240229: Most capable, best for complex tasks
+    #   - claude-3-sonnet-20240229: Balanced performance and speed
+    #   - claude-3-haiku-20240307: Fastest and most affordable
+    # Note: Check Anthropic API for latest model versions as they update frequently
+  
+  # Google Gemini Configuration
+  google:
+    api_key: ""  # Or set GOOGLE_API_KEY environment variable
+    model: gemini-pro  # See model options below
+    temperature: 0.7
+    max_tokens: 1000
+    # Available Gemini Models (2025):
+    # Gemini 2.5 Series (Latest - March 2025):
+    #   - gemini-2.5-pro: Fully multimodal (text, image, video, code), 1M token context, Deep Think mode
+    # Gemini 2.0 Series:
+    #   - gemini-2.0-flash-exp: Experimental Flash model
+    #   - gemini-2.0-pro: Flagship Gemini 2.0 model
+    # Gemini 1.5 Series:
+    #   - gemini-1.5-pro: Advanced reasoning, 1M+ token context
+    #   - gemini-1.5-pro-latest: Latest Gemini 1.5 Pro
+    #   - gemini-1.5-flash: Fast and efficient, 1M token context
+    #   - gemini-1.5-flash-latest: Latest Gemini 1.5 Flash
+    #   - gemini-1.5-flash-8b: Smaller 8B parameter model
+    # Gemini 1.0 Series:
+    #   - gemini-pro: General purpose model
+    #   - gemini-pro-vision: Multimodal (text + images)
+    # Gemma 3 (Open Source - March 2025):
+    #   - gemma-3-2b: 2 billion parameters
+    #   - gemma-3-7b: 7 billion parameters
+  
+  # Mistral AI Configuration
+  mistral:
+    api_key: ""  # Or set MISTRAL_API_KEY environment variable
+    model: mistral-medium  # See model options below
+    temperature: 0.7
+    max_tokens: 1000
+    # Available Mistral Models (2025):
+    # Mistral Large 3 (Latest - 2025):
+    #   - mistral-large-3: Exceptional coding and reasoning capabilities
+    # Core Models:
+    #   - mistral-tiny: Fastest, most affordable
+    #   - mistral-small: Balanced performance
+    #   - mistral-medium: Enhanced capabilities
+    #   - mistral-large: Most capable model
+    #   - mistral-large-latest: Latest large model
+    # Mistral Large Series:
+    #   - mistral-large-2407: Latest version
+    # Pixtral (Multimodal):
+    #   - pixtral-12b: Vision-language model
+    #   - pixtral-large: Large vision model
+    # Codestral (Code):
+    #   - codestral-latest: Latest code model
+    #   - codestral-mamba-latest: Mamba architecture
+    # Open Source:
+    #   - mistral-7b-instruct: 7B instruction model
+    #   - mixtral-8x7b-instruct: Mixture of experts
+    #   - mixtral-8x22b-instruct: Larger mixture model
+  
+  # Cohere Configuration
+  cohere:
+    api_key: ""  # Or set COHERE_API_KEY environment variable
+    model: command  # See model options below
+    temperature: 0.7
+    max_tokens: 1000
+    # Available Cohere Models (2025):
+    # Command R Series (Latest):
+    #   - command-r-plus: Enhanced RAG capabilities, tool use, code generation
+    #   - command-r: Enterprise RAG and tool use
+    #   - command-r7b: 7B parameter model
+    # Command Series (General Purpose):
+    #   - command: Main instruction-following model
+    #   - command-light: Faster, lighter version
+    #   - command-nightly: Experimental nightly build
+    # Aya Series (Multilingual):
+    #   - aya-expanse-32b: 23 languages, 32B params
+    #   - aya-vision-8b: Multimodal, 8B params
+    #   - aya-vision-32b: Multimodal, 32B params
+    # Rerank Models:
+    #   - rerank-v3.5: Latest rerank with JSON support
+    #   - rerank-english-v3.0: English document reranking
+    #   - rerank-multilingual-v3.0: Multilingual reranking
+    # Note: Check Cohere API for latest model versions and date suffixes
+  
+  # xAI Grok Configuration
+  grok:
+    api_key: ""  # Or set XAI_API_KEY or GROK_API_KEY environment variable
+    model: grok-beta  # See model options below
+    temperature: 0.7
+    max_tokens: 1000
+    # Available Grok Models (2025):
+    # Grok 4 Series (Latest - July 2025):
+    #   - grok-4: Flagship model with advanced reasoning, coding, vision (256K context)
+    #     Native tool use, live search, multimodal inputs, agentic capabilities
+    #   - grok-4-fast: Fast Grok-4 model (2M context, faster responses)
+    #     - grok-4-fast-reasoning: Step-by-step analytical responses
+    #     - grok-4-fast-non-reasoning: Instant pattern-matched answers
+    #   - grok-4-slow: Slower Grok-4 model (higher quality, more capable)
+    # Grok 3 Series:
+    #   - grok-3: Enterprise tasks, data extraction, programming (132K context)
+    #   - grok-3-mini: Lightweight model for math and reasoning (132K context)
+    # Grok Code Series:
+    #   - grok-code / grok-code-fast-1: Code-optimized Grok model (256K context)
+    # Grok 2 Series:
+    #   - grok-2: Improved Grok model
+    #   - grok-2-vision-1212: Vision-capable Grok model
+    # Legacy:
+    #   - grok-beta: Original Grok model
+
+# Agentic Mode Configuration
+agentic:
+  require_confirmation: true  # Ask for confirmation before dangerous commands
+  jail_directory: ""  # Optional: Restrict file operations to this directory only
+                      # Leave empty to allow operations in current working directory
+                      # Example: "./workspace" or "/home/user/ai-workspace"
+                      # On Windows: "C:\\Users\\YourName\\ai-workspace" or ".\\workspace"
+                      # When set, all file operations are restricted to this directory
+
+# Example usage:
+# 1. Set your API keys in this file or as environment variables
+# 2. Run: python agent_wrapper.py --interactive
+# 3. Or switch providers: python agent_wrapper.py --provider anthropic --interactive
+# 4. Or use a single prompt: python agent_wrapper.py --prompt "Hello, how are you?"
+# 5. Enable agentic mode: python agent_wrapper.py --agentic --interactive
+#    The AI can now create files, edit files, and execute commands!
+
